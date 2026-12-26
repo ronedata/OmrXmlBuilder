@@ -72,7 +72,7 @@ A Windows desktop tool for visually designing **OMR sheet configuration XML**. O
 
 ## Download
 
-Prebuilt executables are in [`releases/`](releases/) (e.g. `OmrXmlBuilder_v1.0.2.exe`). Keep `zxing.dll` next to the exe.
+Prebuilt executables are in [`releases/`](releases/) (e.g. `OmrXmlBuilder_v1.0.3.exe`). Keep `zxing.dll` next to the exe.
 
 ## Build from source
 

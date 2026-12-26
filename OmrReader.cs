@@ -337,7 +337,7 @@ namespace OmrXmlBuilder
         }
 
         /// <summary>Reading cell of one position — mirrors the designer's DrawReadingDots math.</summary>
-        private static RectangleF CellRect(OmrElement el, GridSystemData g, int li, int ci)
+        internal static RectangleF CellRect(OmrElement el, GridSystemData g, int li, int ci)
         {
             float ox = g.LineX(el.StartX) + el.PaddingX * g.StepX;
             float oy = g.LineY(el.StartY) + el.PaddingY * g.StepY;
@@ -362,7 +362,7 @@ namespace OmrXmlBuilder
             return new RectangleF(x, y, w, h);
         }
 
-        private static RectangleF Shrink(RectangleF r, OmrElement el)
+        internal static RectangleF Shrink(RectangleF r, OmrElement el)
         {
             if (!el.HasBorderRemove || !el.UseBR) return r;
             float l = r.Width * el.BorderLeft / 100f, ri = r.Width * el.BorderRight / 100f;

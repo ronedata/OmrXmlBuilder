@@ -2468,7 +2468,7 @@ namespace OmrXmlBuilder
             }
 
             // For bubble-grid regions, draw each individual reading position
-            // (same math DynamicOmrFiller uses to place dots) so alignment is verifiable.
+            // as a box sized by borderRemovePercent, so alignment is verifiable.
             if (el.Kind == ElementKind.DataRegion && !el.HasResultCount)
                 DrawReadingDots(g, el, v);
 
@@ -2484,33 +2484,19 @@ namespace OmrXmlBuilder
             int lines = Math.Max(1, el.Lines);
             if ((long)chars * lines > 2000) return; // safety cap
 
-            float originX = v.Grid.LineX(el.StartX);   // sheet-local px
-            float originY = v.Grid.LineY(el.StartY);
-            float stepX = v.Grid.StepX, stepY = v.Grid.StepY;
-            float dot = Math.Max(3f, stepX * 0.35f) * v.Zoom;
-
             using (var pen = new Pen(ReadingColor, 1.2f))
             {
                 for (int li = 0; li < lines; li++)
                 {
                     for (int ci = 0; ci < chars; ci++)
                     {
-                        float bx, by;
-                        if (el.Direction != null && el.Direction.ToLower() == "x")
-                        {
-                            bx = originX + el.PaddingX * stepX + ci * stepX * (1f + el.SpacingX);
-                            by = originY + el.PaddingY * stepY + li * stepY * (1f + el.SpacingY);
-                        }
-                        else
-                        {
-                            bx = originX + el.PaddingX * stepX + li * stepX * (1f + el.SpacingX);
-                            by = originY + el.PaddingY * stepY + ci * stepY * (1f + el.SpacingY);
-                        }
-                        float ix = bx + stepX * 0.5f, iy = by + stepY * 0.5f;   // upright sheet px
-                        if (v.Flip) { ix = v.Bmp.Width - 1 - ix; iy = v.Bmp.Height - 1 - iy; }
-                        float cx = v.OffX + ix * v.Zoom;
-                        float cy = v.OffY + iy * v.Zoom;
-                        g.DrawEllipse(pen, cx - dot / 2f, cy - dot / 2f, dot, dot);
+                        // the very rect the checker samples: the grid cell trimmed by
+                        // borderRemovePercent (upright sheet px)
+                        RectangleF cell = OmrReader.Shrink(OmrReader.CellRect(el, v.Grid, li, ci), el);
+                        if (v.Flip) cell = Mirror(cell, v.Bmp.Width, v.Bmp.Height);
+                        float x = v.OffX + cell.X * v.Zoom, y = v.OffY + cell.Y * v.Zoom;
+                        float w = cell.Width * v.Zoom, h = cell.Height * v.Zoom;
+                        g.DrawRectangle(pen, x, y, w, h);
                     }
                 }
             }

@@ -13,6 +13,15 @@ Format: [major.minor.patch] — YYYY-MM-DD
 
 ---
 
+## [1.0.3] — 2026-12-26
+
+### Changed
+- Designer-এ প্রতিটা reading position এখন fixed মাপের গোলের বদলে স্কোয়ার বক্স।
+  বক্সের মাপ ও অবস্থান `borderRemovePercent` (top / left / bottom / right) মেনে চলে —
+  checker যে জায়গা পড়ে ঠিক সেটাই। সব 0 বা `useBR="false"` হলে পুরো grid ঘর
+
+---
+
 ## [1.0.2] — 2026-08-31
 
 ### Added

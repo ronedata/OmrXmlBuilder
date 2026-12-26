@@ -144,6 +144,9 @@ namespace OmrXmlBuilder
         private Panel _propPanel;    // collapsible container of the PropertyGrid
         private Button _propHeader;
         private bool _propExpanded;  // collapsed by default
+        private Panel _sidePanel;        // right tools panel (collapsible, F9)
+        private Splitter _sideSplitter;  // drag to widen / narrow the sidebar
+        private Button _sideToggle;
 
         public MainForm()
         {
@@ -220,6 +223,7 @@ namespace OmrXmlBuilder
                 "• Element-এ double-click → direction x ↔ y বদলায়\n" +
                 "• Arrow key → 0.1 cell nudge (Shift = 0.5)\n" +
                 "• Ctrl+D duplicate · Ctrl+Z undo · Ctrl+L lock/unlock\n" +
+                "• F9 → sidebar বন্ধ / খোলা · sidebar-এর কিনারা টানলে চওড়া-সরু\n" +
                 "• Locked element ([L], কাটা-কাটা border) সরে না, resize হয় না\n" +
                 "• Wheel → selected sheet zoom · Ctrl+click sheet → একাধিক select\n" +
                 "• Middle/Right-drag বা ফাঁকা জায়গায় drag → image সরান\n" +
@@ -260,8 +264,30 @@ namespace OmrXmlBuilder
 
         private void BuildLayout()
         {
-            // right tools panel
-            var right = new Panel { Dock = DockStyle.Right, Width = 390 };
+            // right tools panel, with its drag splitter and collapse strip.
+            // Docking runs from the last added control to the first, so on screen this
+            // reads: canvas | strip | splitter | panel. The splitter must touch the
+            // panel, because a Splitter resizes whatever sits right next to it.
+            _sideToggle = new Button
+            {
+                Dock = DockStyle.Right, Width = 16, Text = "▸", TabStop = false,
+                FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(235, 238, 243),
+                Padding = Padding.Empty
+            };
+            _sideToggle.FlatAppearance.BorderSize = 0;
+            _sideToggle.Click += (s, e) => ToggleSidebar();
+            _tip.SetToolTip(_sideToggle, "Sidebar বন্ধ / খোলা (F9)");
+            Controls.Add(_sideToggle);
+
+            _sideSplitter = new Splitter
+            {
+                Dock = DockStyle.Right, Width = 5, BackColor = Color.FromArgb(200, 205, 214),
+                MinSize = 260,   // narrowest sidebar
+                MinExtra = 300   // always leave room for the sheet
+            };
+            Controls.Add(_sideSplitter);
+
+            var right = _sidePanel = new Panel { Dock = DockStyle.Right, Width = 390 };
             Controls.Add(right);
 
             // collapsible Properties section — collapsed by default, click header to open
@@ -469,6 +495,18 @@ namespace OmrXmlBuilder
 
             gb.Height = y + 8;
             return gb;
+        }
+
+        // Sidebar open/close; the dragged width is kept while it is hidden
+        private void ToggleSidebar()
+        {
+            bool show = !_sidePanel.Visible;
+            SuspendLayout();
+            _sidePanel.Visible = show;
+            _sideSplitter.Visible = show;
+            _sideToggle.Text = show ? "▸" : "◂";
+            ResumeLayout();
+            _pic.Focus();   // arrow-key nudging keeps working
         }
 
         // Properties section open/close (collapsed by default)
@@ -1880,6 +1918,7 @@ namespace OmrXmlBuilder
         // form-wide Ctrl+Z — but text editors (textboxes, property grid) keep their own
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
+            if (keyData == Keys.F9) { ToggleSidebar(); return true; }
             if (keyData == (Keys.Control | Keys.Z) || keyData == (Keys.Control | Keys.L))
             {
                 Control c = this;

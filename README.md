@@ -44,7 +44,7 @@ A Windows desktop tool for visually designing **OMR sheet configuration XML**. O
 
 ## Shortcuts
 
-`Ctrl+Z` undo · `Ctrl+D` duplicate · `Ctrl+L` lock / unlock · arrow keys nudge 0.1 cell (`Shift` = 0.5) · double-click an element to flip direction x/y · wheel to zoom.
+`Ctrl+Z` undo · `Ctrl+D` duplicate · `Ctrl+L` lock / unlock · arrow keys nudge 0.1 cell (`Shift` = 0.5) · double-click an element to flip direction x/y · wheel to zoom · `F9` hide / show the sidebar (drag its edge to resize).
 ## Features
 
 **Designer**
@@ -72,7 +72,7 @@ A Windows desktop tool for visually designing **OMR sheet configuration XML**. O
 
 ## Download
 
-Prebuilt executables are in [`releases/`](releases/) (e.g. `OmrXmlBuilder_v1.0.3.exe`). Keep `zxing.dll` next to the exe.
+Prebuilt executables are in [`releases/`](releases/) (e.g. `OmrXmlBuilder_v1.0.4.exe`). Keep `zxing.dll` next to the exe.
 
 ## Build from source
 

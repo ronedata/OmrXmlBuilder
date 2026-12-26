@@ -17,5 +17,5 @@ using System.Runtime.InteropServices;
 // changed (the BumpVersion target in the csproj), so this is not edited by hand for
 // an ordinary update. For a minor/major release run it yourself:
 //     powershell -File tools\BumpVersion.ps1 -Part minor
-[assembly: AssemblyVersion("1.0.3.0")]
-[assembly: AssemblyFileVersion("1.0.3.0")]
+[assembly: AssemblyVersion("1.0.4.0")]
+[assembly: AssemblyFileVersion("1.0.4.0")]
